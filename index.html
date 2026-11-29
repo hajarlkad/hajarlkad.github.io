@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hajar Lkad — Portfolio IA, Data Science & HealthTech</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a30;
+      --surface-2: #18223d;
+      --text: #eef2ff;
+      --muted: #9fb0d4;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(129, 140, 248, 0.12), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.82);
+      border-bottom: 1px solid var(--border);
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .brand { font-weight: 700; font-size: 1.05rem; }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero { padding: 72px 0 48px; }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      max-width: 820px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 740px;
+      font-size: 1.02rem;
+      margin-bottom: 26px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #061024;
+      border: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    section { padding: 48px 0; }
+
+    .section-title { font-size: 1.48rem; margin-bottom: 20px; }
+
+    .grid-skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .card h3 { font-size: 1rem; margin-bottom: 10px; }
+
+    .card p, .card li { color: var(--muted); font-size: 0.92rem; }
+
+    .card ul {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .grid-projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .project-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .project-img {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .status {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      color: #cbd5e1;
+    }
+
+    .project-link {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .item-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .item-meta {
+      color: var(--accent);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">Hajar Lkad</a>
+      <nav class="nav-links">
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#experiences">Expériences</a>
+        <a href="#formation">Formation</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">En recherche de PFE • IA, Data Science & HealthTech</span>
+      <h1>Élève ingénieure en <span class="gradient-text">Génie Digital & IA en Santé</span></h1>
+      <p>
+        Étudiante en dernière année de cycle ingénieur à <strong>SUPTech Santé</strong> (Mohammedia).
+        J'allie Machine Learning, Deep Learning, traitement d'images médicales, bio-informatique et LLM
+        pour concevoir des solutions concrètes en santé et dans l'entreprise.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#projets">Voir mes projets</a>
+        <a class="btn btn-secondary" href="https://github.com/hajarlkad" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/hajar-lkad-82b782226" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="btn btn-secondary" href="mailto:hajarlkad85@gmail.com">Me contacter</a>
+      </div>
+    </section>
+
+    <section id="competences">
+      <h2 class="section-title">Compétences techniques</h2>
+      <div class="grid-skills">
+        <div class="card">
+          <h3>IA, ML & Deep Learning</h3>
+          <ul>
+            <li>Machine Learning (Scikit-learn)</li>
+            <li>Deep Learning (PyTorch)</li>
+            <li>NLP & LLM</li>
+            <li>Imagerie médicale (SimpleITK) & Bio-info</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Langages de programmation</h3>
+          <ul>
+            <li>Python</li>
+            <li>Java, C, C++</li>
+            <li>MATLAB</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Bases de données</h3>
+          <ul>
+            <li>MySQL</li>
+            <li>Oracle (avancé)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Infrastructure & Langues</h3>
+          <ul>
+            <li>Cloud Computing, IoT, Linux</li>
+            <li>Arabe (natif), Français & Anglais (courant)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projets">
+      <h2 class="section-title">Projets</h2>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Tous</button>
+        <button class="filter-btn" data-filter="sante">Santé & Bioinfo</button>
+        <button class="filter-btn" data-filter="ml">ML & Data Science</button>
+        <button class="filter-btn" data-filter="llm">LLM & NLP</button>
+      </div>
+
+      <div class="grid-projects">
+        <article class="project-card" data-category="sante ml">
+          <div>
+            <div class="project-gallery">
+              <img src="./assets/projects/disq-slices.png" alt="Coupes IRM lombaires" class="project-img" />
+              <img src="./assets/projects/confusion_matrix_disq_level.png" alt="Matrice de confusion disc-level" class="project-img" />
+              <img src="./assets/projects/confision_matrix_patient_level.png" alt="Matrice de confusion patient-level" class="project-img" />
+            </div>
+            <div class="project-top">
+              <h3>Discopathie IRM — Segmentation & Classification</h3>
+              <span class="status">Terminé</span>
+            </div>
+            <p>
+              Pipeline de segmentation (U-Net 2D) et classification (ResNet18 2.5D) sur IRM lombaires
+              (dataset SPIDER : 447 volumes, 1 060 disques — Dice 0.857, Balanced Accuracy 0.951).
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">SimpleITK</span>
+              <span class="tag">Scikit-learn</span>
+            </div>
+          </div>
+          <a class="project-link" href="https://github.com/hajarlkad/ML_IA_Portfolio/tree/main/project-01-discopathie-irm" target="_blank" rel="noreferrer">Voir le dépôt →</a>
+        </article>
+
+        <article class="project-card" data-category="sante ml">
+          <div>
+            <div class="project-gallery">
+              <img src="./assets/projects/KNN_confision_matrix.png" alt="Matrice de confusion KNN" class="project-img" />
+              <img src="./assets/projects/SVM_confusion_matrix.png" alt="Matrice de confusion SVM RBF" class="project-img" />
+              <img src="./assets/projects/Random_forst_confusion_matrix.png" alt="Matrice de confusion Random Forest" class="project-img" />
+            </div>
+            <div class="project-top">
+              <h3>Détection du cancer du sein — ML</h3>
+              <span class="status">Terminé</span>
+            </div>
+            <p>
+              Classification supervisée sur le Breast Cancer Wisconsin Dataset (KNN, SVM RBF, Random Forest,
+              Régression Logistique) avec comparaison des matrices de confusion.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Scikit-learn</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Seaborn</span>
+            </div>
+          </div>
+          <a class="project-link" href="https://github.com/hajarlkad/ML_IA_Portfolio/tree/main/project-02-breast-cancer-ml" target="_blank" rel="noreferrer">Voir le projet →</a>
+        </article>
+
+        <article class="project-card" data-category="sante ml">
+          <div>
+            <div class="project-gallery">
+              <img src="./assets/projects/distribution_qualite_de_vie_covid19.png" alt="Distribution de la qualité de vie COVID-19" class="project-img" />
+              <img src="./assets/projects/quality_of_life_VS_risq.png" alt="Qualité de vie vs risque" class="project-img" />
+            </div>
+            <div class="project-top">
+              <h3>Impact COVID-19 — Data Science & Bioinfo</h3>
+              <span class="status">Terminé</span>
+            </div>
+            <p>
+              Analyse de la distribution de la qualité de vie et de la relation avec le niveau de risque
+              post-COVID à partir de données multi-sources.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Pandas & NumPy</span>
+              <span class="tag">Scikit-learn</span>
+            </div>
+          </div>
+          <a class="project-link" href="https://github.com/hajarlkad/ML_IA_Portfolio/tree/main/project-03-covid19-bioinfo" target="_blank" rel="noreferrer">Voir le projet →</a>
+        </article>
+
+        <article class="project-card" data-category="llm">
+          <div>
+            <div class="project-gallery">
+              <img src="./assets/projects/Dashbord_RH_Easysort.png" alt="Dashboard RH EasySort" class="project-img" />
+              <img src="./assets/projects/Page_Candidates.png" alt="Page candidats EasySort" class="project-img" />
+              <img src="./assets/projects/Resultat d'analyse d'un candidat.png" alt="Résultat d'analyse d'un candidat" class="project-img" />
+            </div>
+            <div class="project-top">
+              <h3>EasySort — Tri intelligent de CV</h3>
+              <span class="status">Stage PFA</span>
+            </div>
+            <p>
+              Application d'analyse, de scoring et de classement automatique des candidatures et profils
+              candidats selon les critères du poste avec LLM et NLP.
+            </p>
+            <div class="tags">
+              <span class="tag">LLM</span>
+              <span class="tag">NLP</span>
+              <span class="tag">Python</span>
+            </div>
+          </div>
+          <a class="project-link" href="https://github.com/hajarlkad/ML_IA_Portfolio" target="_blank" rel="noreferrer">Voir le portfolio →</a>
+        </article>
+
+        <article class="project-card" data-category="llm">
+          <div>
+            <div class="project-gallery">
+              <img src="./assets/projects/Dashboard_RH_Careerplatform.png" alt="Dashboard RH Career Platform" class="project-img" />
+              <img src="./assets/projects/Espace_Employe_Career_Plateform.png" alt="Espace employé Career Platform" class="project-img" />
+            </div>
+            <div class="project-top">
+              <h3>Career Path — Gestion de carrière avec LLM</h3>
+              <span class="status">Stage PFA</span>
+            </div>
+            <p>
+              Plateforme RH intégrant un tableau de bord manager/RH et un espace employé pour le suivi
+              des parcours, les compétences et l'aide à la décision.
+            </p>
+            <div class="tags">
+              <span class="tag">LLM</span>
+              <span class="tag">NLP</span>
+              <span class="tag">IA RH</span>
+            </div>
+          </div>
+          <a class="project-link" href="https://github.com/hajarlkad/ML_IA_Portfolio" target="_blank" rel="noreferrer">Voir le portfolio →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="experiences">
+      <h2 class="section-title">Expériences professionnelles</h2>
+      <div class="timeline">
+        <div class="card">
+          <div class="item-header">
+            <h3>Stage PFA — Développement d'Applications RH basées sur l'IA • Atlas Copco Maroc</h3>
+            <span class="item-meta">03/07/2026 – 03/09/2026</span>
+          </div>
+          <p>
+            Développement d'une application de tri intelligent des CV et d'une application de gestion de
+            carrière des collaborateurs avec NLP et LLM, en collaboration avec l'équipe RH.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="item-header">
+            <h3>Stage d'Observation — Service Biomédical • Hôpital Moulay Abdellah</h3>
+            <span class="item-meta">2025 (1 mois)</span>
+          </div>
+          <p>
+            Découverte du service biomédical, des équipements médicaux connectés, de leur maintenance et
+            des enjeux du numérique et de l'IA en milieu hospitalier.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="item-header">
+            <h3>Stage Technique — Serveur de Messagerie Sécurisé • Direction Provinciale de l'Équipement, Azilal</h3>
+            <span class="item-meta">Avril – Mai 2024</span>
+          </div>
+          <p>
+            Installation et configuration d'un serveur de messagerie sécurisé sous Linux et sécurisation
+            des flux de données en environnement réseau professionnel.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="formation">
+      <h2 class="section-title">Formation</h2>
+      <div class="timeline">
+        <div class="card">
+          <div class="item-header">
+            <h3>Cycle Ingénieur — Génie Digital & Intelligence Artificielle en Santé • SUPTech Santé (Mohammedia)</h3>
+            <span class="item-meta">2024 – 2027 (Dernière année)</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="item-header">
+            <h3>Licence en Ingénierie des Systèmes Informatiques • SUPmti (Beni Mellal)</h3>
+            <span class="item-meta">2021 – 2024</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="item-header">
+            <h3>Baccalauréat Sciences Physiques (Mention Très Bien) • Lycée Ouzoud (Azilal)</h3>
+            <span class="item-meta">2021</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-inner">
+      <div><strong>Hajar Lkad</strong> — Mohammedia, Maroc • 0682 46 38 49</div>
+      <div>
+        <a href="mailto:hajarlkad85@gmail.com">hajarlkad85@gmail.com</a> •
+        <a href="https://www.linkedin.com/in/hajar-lkad-82b782226" target="_blank" rel="noreferrer">LinkedIn</a> •
+        <a href="https://github.com/hajarlkad" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".project-card");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+
+        cards.forEach((card) => {
+          const cats = card.dataset.category || "";
+          card.style.display = filter === "all" || cats.includes(filter) ? "flex" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
