@@ -90,7 +90,7 @@
 
     .hero p {
       color: var(--muted);
-      max-width: 740px;
+      max-width: 780px;
       font-size: 1.02rem;
       margin-bottom: 26px;
     }
@@ -149,6 +149,13 @@
       list-style: none;
       display: grid;
       gap: 6px;
+    }
+
+    .mission-list {
+      list-style: disc !important;
+      padding-left: 18px;
+      margin-top: 8px;
+      gap: 5px !important;
     }
 
     .filters {
@@ -324,12 +331,14 @@
 
   <main class="container">
     <section class="hero">
-      <span class="badge">En recherche de PFE • IA, Data Science & HealthTech</span>
-      <h1>Élève ingénieure en <span class="gradient-text">Génie Digital & IA en Santé</span></h1>
+      <span class="badge">Stage de fin d'études (PFE) dès janvier 2027 • IA, ML & Data Science</span>
+      <h1>Élève ingénieure en <span class="gradient-text">Génie Digital & Intelligence Artificielle</span></h1>
       <p>
-        Étudiante en dernière année de cycle ingénieur à <strong>SUPTech Santé</strong> (Mohammedia).
-        J'allie Machine Learning, Deep Learning, traitement d'images médicales, bio-informatique et LLM
-        pour concevoir des solutions concrètes en santé et dans l'entreprise.
+        Étudiante en troisième année du cycle ingénieur en <strong>Génie Digital et Intelligence Artificielle</strong>
+        à <strong>SUPTech Santé</strong>, je recherche un stage de fin d'études à partir de <strong>janvier 2027</strong>,
+        partout en France, en intelligence artificielle, Machine Learning ou Data Science. Mes stages et projets m'ont
+        permis de développer des compétences en préparation et analyse de données, Deep Learning, traitement d'images
+        et intégration de modèles dans des applications web.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#projets">Voir mes projets</a>
@@ -346,32 +355,31 @@
         <div class="card">
           <h3>IA, ML & Deep Learning</h3>
           <ul>
-            <li>Machine Learning (Scikit-learn)</li>
-            <li>Deep Learning (PyTorch)</li>
-            <li>NLP & LLM</li>
-            <li>Imagerie médicale (SimpleITK) & Bio-info</li>
+            <li>Machine Learning : Scikit-learn, Random Forest, SVM, Régression logistique, Arbres de décision</li>
+            <li>Deep Learning & Vision : PyTorch, CNN, U-Net, ResNet-18, Segmentation & classification</li>
+            <li>Data & Visualisation : Pandas, NumPy, Matplotlib, Data Mining, Analyse exploratoire</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Langages de programmation</h3>
+          <h3>Développement web & API</h3>
           <ul>
-            <li>Python</li>
-            <li>Java, C, C++</li>
-            <li>MATLAB</li>
+            <li>Python, Java, C++, MATLAB, JavaScript, PHP</li>
+            <li>HTML5, CSS3, React, HTMX, FastAPI, Flask, Django</li>
+            <li>Conception & Prototypage : Figma, UI/UX</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Bases de données</h3>
+          <h3>Bases de données & Systèmes</h3>
           <ul>
-            <li>MySQL</li>
-            <li>Oracle (avancé)</li>
+            <li>SQL, MySQL, Oracle, PostgreSQL, SQLAlchemy, Modélisation relationnelle</li>
+            <li>Systèmes & Réseaux : Linux, Windows, Cisco Packet Tracer</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Infrastructure & Langues</h3>
+          <h3>IoT & Langues</h3>
           <ul>
-            <li>Cloud Computing, IoT, Linux</li>
-            <li>Arabe (natif), Français & Anglais (courant)</li>
+            <li>IoT & Systèmes embarqués : Arduino Uno, Arduino IDE, MAX30102, LCD I2C</li>
+            <li>Langues : Français (courant), Anglais (courant), Arabe (natif)</li>
           </ul>
         </div>
       </div>
@@ -395,12 +403,13 @@
               <img src="./assets/projects/confision_matrix_patient_level.png" alt="Matrice de confusion patient-level" class="project-img" />
             </div>
             <div class="project-top">
-              <h3>Discopathie IRM — Segmentation & Classification</h3>
+              <h3>Analyse d'IRM Rachidiennes & Discopathie Dégénérative</h3>
               <span class="status">Terminé</span>
             </div>
             <p>
-              Pipeline de segmentation (U-Net 2D) et classification (ResNet18 2.5D) sur IRM lombaires
-              (dataset SPIDER : 447 volumes, 1 060 disques — Dice 0.857, Balanced Accuracy 0.951).
+              Pipeline de segmentation des disques intervertébraux et de classification d'IRM lombaires
+              pour l'aide au diagnostic. Exploitation du dataset SPIDER (447 volumes IRM, 1 060 disques) et
+              entraînement des modèles U-Net 2D et ResNet18 2.5D (Dice Score 0,857, AUC 0,802, Balanced Accuracy patient 95,1%).
             </p>
             <div class="tags">
               <span class="tag">Python</span>
@@ -420,17 +429,18 @@
               <img src="./assets/projects/Random_forst_confusion_matrix.png" alt="Matrice de confusion Random Forest" class="project-img" />
             </div>
             <div class="project-top">
-              <h3>Détection du cancer du sein — ML</h3>
+              <h3>Détection du cancer du sein par Machine Learning</h3>
               <span class="status">Terminé</span>
             </div>
             <p>
-              Classification supervisée sur le Breast Cancer Wisconsin Dataset (KNN, SVM RBF, Random Forest,
-              Régression Logistique) avec comparaison des matrices de confusion.
+              Classification supervisée des tumeurs mammaires bénignes et malignes à partir de données de
+              biopsies : prétraitement et comparaison de quatre modèles (Régression Logistique, KNN, SVM RBF,
+              Random Forest), atteignant 98,6% d'accuracy avec la régression logistique.
             </p>
             <div class="tags">
               <span class="tag">Python</span>
               <span class="tag">Scikit-learn</span>
-              <span class="tag">Pandas</span>
+              <span class="tag">Pandas & NumPy</span>
               <span class="tag">Seaborn</span>
             </div>
           </div>
@@ -444,17 +454,19 @@
               <img src="./assets/projects/quality_of_life_VS_risq.png" alt="Qualité de vie vs risque" class="project-img" />
             </div>
             <div class="project-top">
-              <h3>Impact COVID-19 — Data Science & Bioinfo</h3>
+              <h3>COVID-19 et Qualité de Vie</h3>
               <span class="status">Terminé</span>
             </div>
             <p>
-              Analyse de la distribution de la qualité de vie et de la relation avec le niveau de risque
-              post-COVID à partir de données multi-sources.
+              Analyse de l'impact du confinement sur la qualité de vie de la population marocaine à partir
+              de données sanitaires et comportementales multisources : prétraitement, Feature Engineering,
+              modélisation prédictive et création de KPI et visualisations.
             </p>
             <div class="tags">
               <span class="tag">Python</span>
               <span class="tag">Pandas & NumPy</span>
               <span class="tag">Scikit-learn</span>
+              <span class="tag">Matplotlib & Seaborn</span>
             </div>
           </div>
           <a class="project-link" href="https://github.com/hajarlkad/Portfolio/tree/main/project-03-covid19-bioinfo" target="_blank" rel="noreferrer">Voir le projet →</a>
@@ -469,16 +481,16 @@
             </div>
             <div class="project-top">
               <h3>EasySort — Tri intelligent de CV</h3>
-              <span class="status">Stage PFA</span>
+              <span class="status">Atlas Copco</span>
             </div>
             <p>
-              Application d'analyse, de scoring et de classement automatique des candidatures et profils
-              candidats selon les critères du poste avec LLM et NLP.
+              Extraction documentaire (OCR), analyse sémantique, matching CV-fiche de poste et scoring des
+              candidatures via les LLM et l'API Groq pour automatiser les processus de recrutement.
             </p>
             <div class="tags">
-              <span class="tag">LLM</span>
-              <span class="tag">NLP</span>
-              <span class="tag">Python</span>
+              <span class="tag">LLM & API Groq</span>
+              <span class="tag">OCR & NLP</span>
+              <span class="tag">FastAPI & React</span>
             </div>
           </div>
           <a class="project-link" href="https://github.com/hajarlkad/Portfolio" target="_blank" rel="noreferrer">Voir le portfolio →</a>
@@ -491,17 +503,17 @@
               <img src="./assets/projects/Espace_Employe_Career_Plateform.png" alt="Espace employé Career Platform" class="project-img" />
             </div>
             <div class="project-top">
-              <h3>Career Path — Gestion de carrière avec LLM</h3>
-              <span class="status">Stage PFA</span>
+              <h3>CareerPlatform — Gestion des talents & carrières</h3>
+              <span class="status">Atlas Copco</span>
             </div>
             <p>
-              Plateforme RH intégrant un tableau de bord manager/RH et un espace employé pour le suivi
-              des parcours, les compétences et l'aide à la décision.
+              Application Full Stack de gestion des talents, analyse des écarts de compétences, recommandations
+              de formations et plans de développement professionnel avec tableaux de bord et KPI RH.
             </p>
             <div class="tags">
-              <span class="tag">LLM</span>
-              <span class="tag">NLP</span>
-              <span class="tag">IA RH</span>
+              <span class="tag">IA Générative</span>
+              <span class="tag">FastAPI & HTMX</span>
+              <span class="tag">PostgreSQL & SQLAlchemy</span>
             </div>
           </div>
           <a class="project-link" href="https://github.com/hajarlkad/Portfolio" target="_blank" rel="noreferrer">Voir le portfolio →</a>
@@ -514,35 +526,40 @@
       <div class="timeline">
         <div class="card">
           <div class="item-header">
-            <h3>Stage PFA — Développement d'Applications RH basées sur l'IA • Atlas Copco Maroc</h3>
-            <span class="item-meta">03/07/2026 – 03/09/2026</span>
+            <h3>Ingénieure IA & Développement Full Stack • ATLAS COPCO, Casablanca</h3>
+            <span class="item-meta">Juillet – Septembre 2026</span>
           </div>
-          <p>
-            Développement d'une application de tri intelligent des CV et d'une application de gestion de
-            carrière des collaborateurs avec NLP et LLM, en collaboration avec l'équipe RH.
-          </p>
+          <ul class="mission-list">
+            <li>Conception et développement de deux applications Full Stack intégrant l'IA générative pour automatiser les processus de recrutement et de gestion de carrière.</li>
+            <li>Développement d'<strong>EasySort</strong> : extraction documentaire (OCR), analyse sémantique, matching CV-fiche de poste et scoring des candidatures via les LLM et l'API Groq.</li>
+            <li>Développement de <strong>CareerPlatform</strong> : gestion des talents, analyse des écarts compétences, recommandations de formations et plans de développement professionnel.</li>
+            <li>Conception d'architectures logicielles, modélisation UML, développement d'API REST et bases de données avec FastAPI, React, HTMX, PostgreSQL et SQLAlchemy.</li>
+            <li>Recueil des besoins métiers, développement de dashboards et KPI RH, tests fonctionnels et validation des solutions auprès des utilisateurs finaux.</li>
+          </ul>
         </div>
 
         <div class="card">
           <div class="item-header">
-            <h3>Stage d'Observation — Service Biomédical • Hôpital Moulay Abdellah</h3>
-            <span class="item-meta">2025 (1 mois)</span>
+            <h3>Assistante Ingénieure Biomédicale • Centre Hospitalier Préfectoral MOULAY ABDELLAH, Rabat</h3>
+            <span class="item-meta">Juillet – Août 2025</span>
           </div>
-          <p>
-            Découverte du service biomédical, des équipements médicaux connectés, de leur maintenance et
-            des enjeux du numérique et de l'IA en milieu hospitalier.
-          </p>
+          <ul class="mission-list">
+            <li>Inventaire du parc biomédical, étude des processus de maintenance préventive et corrective, des fonctionnalités GMAO et de la traçabilité des interventions.</li>
+            <li>Étude des systèmes d'imagerie médicale, de la reconstruction d'images 2D/3D et participation supervisée aux interventions de maintenance biomédicale.</li>
+            <li>Analyse des infrastructures électriques hospitalières, des systèmes d'alimentation et des rapports techniques relatifs à la fiabilité des équipements et à la continuité de service.</li>
+          </ul>
         </div>
 
         <div class="card">
           <div class="item-header">
-            <h3>Stage Technique — Serveur de Messagerie Sécurisé • Direction Provinciale de l'Équipement, Azilal</h3>
-            <span class="item-meta">Avril – Mai 2024</span>
+            <h3>Administratrice Systèmes et Réseaux • Ministère de l'Équipement et de l'Eau, Azilal</h3>
+            <span class="item-meta">Avril – Juin 2024</span>
           </div>
-          <p>
-            Installation et configuration d'un serveur de messagerie sécurisé sous Linux et sécurisation
-            des flux de données en environnement réseau professionnel.
-          </p>
+          <ul class="mission-list">
+            <li>Installation et configuration d'un serveur de messagerie électronique sécurisé sous environnement Linux pour les communications interdépartementales.</li>
+            <li>Administration de l'environnement système associé au serveur de messagerie et sécurisation des flux de données au sein d'un réseau informatique professionnel.</li>
+            <li>Résolution de problématiques techniques liées à l'infrastructure informatique et contribution à la continuité des services de communication.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -552,21 +569,26 @@
       <div class="timeline">
         <div class="card">
           <div class="item-header">
-            <h3>Cycle Ingénieur — Génie Digital & Intelligence Artificielle en Santé • SUPTech Santé (Mohammedia)</h3>
-            <span class="item-meta">2024 – 2027 (Dernière année)</span>
+            <h3>SUPTECH SANTÉ — Cycle ingénieur | Génie Digital et Intelligence Artificielle</h3>
+            <span class="item-meta">2024 – 2027 (en cours)</span>
           </div>
+          <p>
+            Mathématiques appliquées et recherche opérationnelle, IA et science des données, Big Data et informatique
+            décisionnelle, Génie logiciel et systèmes d'information, Cloud et virtualisation, Santé numérique et
+            systèmes hospitaliers, Objets connectés et robotique médicale, Cybersécurité, Électronique et mécanique,
+            Traitement du signal et imagerie médicale, Sciences biologiques et médicales, Bio-informatique.
+          </p>
         </div>
         <div class="card">
           <div class="item-header">
-            <h3>Licence en Ingénierie des Systèmes Informatiques • SUPmti (Beni Mellal)</h3>
+            <h3>École Supérieure de Management, de Télécommunication et d'Informatique — Licence professionnelle | Système informatique</h3>
             <span class="item-meta">2021 – 2024</span>
           </div>
-        </div>
-        <div class="card">
-          <div class="item-header">
-            <h3>Baccalauréat Sciences Physiques (Mention Très Bien) • Lycée Ouzoud (Azilal)</h3>
-            <span class="item-meta">2021</span>
-          </div>
+          <p>
+            Algorithmique et Programmation, Génie Logiciel et Développement Web, Bases de Données et Systèmes
+            d'Information, Architecture Informatique et Administration des Systèmes et Réseaux, Télécommunications,
+            Intelligence Artificielle et Analyse de Données.
+          </p>
         </div>
       </div>
     </section>
@@ -589,7 +611,7 @@
 
   <footer id="contact">
     <div class="container footer-inner">
-      <div><strong>Hajar Lkad</strong> — Mohammedia, Maroc • 0682 46 38 49</div>
+      <div><strong>Hajar Lkad</strong> • Hajar.lkad@outlook.com • +33 7 69 62 30 36</div>
       <div>
         <a href="mailto:Hajar.lkad@outlook.com">Hajar.lkad@outlook.com</a> •
         <a href="https://www.linkedin.com/in/hajar-lkad-82b782226" target="_blank" rel="noreferrer">LinkedIn</a> •
