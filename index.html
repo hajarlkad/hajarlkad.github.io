@@ -108,6 +108,7 @@
       font-size: 0.9rem;
       border: 1px solid var(--border);
       transition: transform 0.15s ease;
+      display: inline-block;
     }
 
     .btn:hover { transform: translateY(-1px); }
@@ -268,6 +269,23 @@
       font-weight: 600;
     }
 
+    .cv-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .cv-frame {
+      width: 100%;
+      height: 680px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 36px 0;
@@ -285,6 +303,7 @@
 
     @media (max-width: 680px) {
       .nav-links { display: none; }
+      .cv-frame { height: 460px; }
     }
   </style>
 </head>
@@ -297,6 +316,7 @@
         <a href="#projets">Projets</a>
         <a href="#experiences">Expériences</a>
         <a href="#formation">Formation</a>
+        <a href="#cv">CV</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -313,9 +333,10 @@
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#projets">Voir mes projets</a>
+        <a class="btn btn-secondary" href="#cv">Consulter mon CV</a>
         <a class="btn btn-secondary" href="https://github.com/hajarlkad" target="_blank" rel="noreferrer">GitHub</a>
         <a class="btn btn-secondary" href="https://www.linkedin.com/in/hajar-lkad-82b782226" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a class="btn btn-secondary" href="mailto:hajarlkad85@gmail.com">Me contacter</a>
+        <a class="btn btn-secondary" href="mailto:Hajar.lkad@outlook.com">Me contacter</a>
       </div>
     </section>
 
@@ -547,6 +568,21 @@
             <span class="item-meta">2021</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="cv">
+      <div class="cv-header">
+        <h2 class="section-title" style="margin-bottom: 0;">Curriculum Vitae</h2>
+        <div class="cta-row">
+          <a class="btn btn-secondary" href="./assets/CV_Hajar_LKAD.pdf" target="_blank" rel="noreferrer">Ouvrir en plein écran</a>
+          <a class="btn btn-primary" href="./assets/CV_Hajar_LKAD.pdf" download="CV_Hajar_LKAD.pdf">Télécharger le CV (PDF)</a>
+        </div>
+      </div>
+      <div class="card">
+        <iframe class="cv-frame" src="./assets/CV_Hajar_LKAD.pdf" title="CV Hajar Lkad">
+          <p>Votre navigateur ne peut pas afficher le PDF directement. <a href="./assets/CV_Hajar_LKAD.pdf" download="CV_Hajar_LKAD.pdf">Télécharger le CV</a>.</p>
+        </iframe>
       </div>
     </section>
   </main>
